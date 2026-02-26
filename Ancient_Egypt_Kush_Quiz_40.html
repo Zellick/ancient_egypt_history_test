@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ancient Egypt & Kush Quiz (40 Questions)</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#121a33;
+      --text:#e9edff;
+      --muted:#aeb7e6;
+      --line:#26325f;
+      --good:#2ee59d;
+      --bad:#ff5c7a;
+      --btn:#1a2550;
+      --btn2:#1f2c61;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1000px 700px at 30% 0%, #17214a 0%, var(--bg) 55%, #070a14 100%);
+      color:var(--text);
+    }
+    header{
+      position:sticky; top:0; z-index:10;
+      background: rgba(11,16,32,.9);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .wrap{max-width:980px;margin:0 auto;padding:16px}
+    h1{margin:0 0 6px;font-size:20px}
+    .sub{color:var(--muted);font-size:13px}
+    .stats{
+      display:flex; gap:12px; flex-wrap:wrap;
+      margin-top:10px;
+      font-size:13px; color:var(--muted);
+    }
+    .pill{
+      border:1px solid var(--line);
+      background:rgba(18,26,51,.7);
+      padding:6px 10px;border-radius:999px;
+    }
+    .bar{
+      height:10px;border-radius:999px;
+      background:#0a0f22;border:1px solid var(--line);
+      overflow:hidden;
+      margin-top:10px;
+    }
+    .bar > div{
+      height:100%;
+      background: linear-gradient(90deg, #6d7bff, #2ee59d);
+      width:0%;
+      transition: width .25s ease;
+    }
+
+    main{padding:16px}
+    .card{
+      background:rgba(18,26,51,.75);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:16px;
+      margin:14px 0;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .qhead{
+      display:flex; gap:10px; align-items:flex-start;
+    }
+    .qnum{
+      width:36px;height:36px;border-radius:12px;
+      display:grid;place-items:center;
+      background:rgba(109,123,255,.15);
+      border:1px solid rgba(109,123,255,.35);
+      color:#cfd6ff;font-weight:700;
+      flex:0 0 auto;
+    }
+    .qtext{font-size:16px; line-height:1.3; margin-top:2px}
+    .opts{margin-top:12px; display:grid; gap:10px}
+    button.opt{
+      width:100%;
+      text-align:left;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, var(--btn), #141c3d);
+      color:var(--text);
+      cursor:pointer;
+      transition: transform .05s ease, background .15s ease, border-color .15s ease;
+      display:flex; gap:10px; align-items:flex-start;
+      min-height: 52px;
+    }
+    button.opt:hover{background: linear-gradient(180deg, var(--btn2), #151f48)}
+    button.opt:active{transform: scale(.995)}
+    button.opt[disabled]{opacity:.75; cursor:not-allowed}
+    .letter{
+      width:26px;height:26px;border-radius:10px;
+      display:grid;place-items:center;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      flex:0 0 auto;
+      font-weight:700;
+      color:#dbe1ff;
+    }
+    .opt.correct{
+      border-color: rgba(46,229,157,.6);
+      background: linear-gradient(180deg, rgba(46,229,157,.18), rgba(20,28,61,.9));
+    }
+    .opt.wrong{
+      border-color: rgba(255,92,122,.65);
+      background: linear-gradient(180deg, rgba(255,92,122,.14), rgba(20,28,61,.9));
+    }
+    .feedback{
+      margin-top:12px;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background: rgba(10,15,34,.65);
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.35;
+      display:none;
+    }
+    .feedback strong{color:var(--text)}
+    .feedback.good{border-color: rgba(46,229,157,.4)}
+    .feedback.bad{border-color: rgba(255,92,122,.45)}
+    .actions{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin:16px 0 6px;
+    }
+    .btn{
+      border:1px solid var(--line);
+      background: rgba(18,26,51,.7);
+      color: var(--text);
+      padding:10px 12px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .btn:hover{background: rgba(24,34,70,.7)}
+    .key{
+      display:none;
+      margin-top:14px;
+      padding:12px;
+      border-radius:14px;
+      border:1px dashed rgba(109,123,255,.5);
+      background: rgba(109,123,255,.08);
+      color: var(--text);
+      font-size:13px;
+      line-height:1.6;
+    }
+    .key-grid{
+      display:grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap:8px 12px;
+    }
+    .key-item{
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(0,0,0,.12);
+      padding:6px 8px;
+      border-radius:10px;
+      white-space:nowrap;
+    }
+    footer{color:var(--muted);font-size:12px;padding:18px 0 30px}
+    @media (max-width:720px){
+      .key-grid{grid-template-columns: repeat(3, minmax(0, 1fr));}
+    }
+    @media (max-width:440px){
+      .key-grid{grid-template-columns: repeat(2, minmax(0, 1fr));}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Ancient Egypt & Kush Quiz (40 Questions)</h1>
+    <div class="sub">Click an answer to instantly see if you’re right and what the correct answer is.</div>
+    <div class="stats">
+      <div class="pill">Attempted: <span id="attempted">0</span> / 40</div>
+      <div class="pill">Score: <span id="score">0</span> / 40</div>
+      <div class="pill">Accuracy: <span id="accuracy">0%</span></div>
+    </div>
+    <div class="bar" aria-label="progress">
+      <div id="progressFill"></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="actions">
+    <button class="btn" id="resetBtn">Reset quiz</button>
+    <button class="btn" id="toggleKeyBtn">Show answer key</button>
+    <button class="btn" id="jumpWrongBtn">Jump to first unanswered</button>
+  </div>
+
+  <div id="quiz"></div>
+
+  <div class="key" id="answerKey">
+    <strong>Answer Key (letters)</strong>
+    <div class="key-grid" id="keyGrid"></div>
+  </div>
+
+  <footer>
+    Tip: Do a second run where you explain why the right answer is right in one sentence.
+  </footer>
+</main>
+
+<script>
+  const quizData = [
+    { q: "What did annual Nile floods leave behind for farming?",
+      choices: ["Hard salt on sand", "Rich silt on fields", "Cold snow on crops", "Loose gravel on hills"],
+      a: 1, why: "Floodwaters left fertile silt that made farmland productive." },
+    { q: "What is the Nile Delta?",
+      choices: ["A rocky canyon", "A triangle at the mouth", "A desert plateau", "A mountain lake"],
+      a: 1, why: "A delta is triangle-shaped land where a river spreads out at its mouth." },
+    { q: "In this chapter, cataracts are what?",
+      choices: ["Deep calm pools", "Rocky river rapids", "Wide sandy beaches", "Heavy rain storms"],
+      a: 1, why: "Cataracts are rocky rapids that can block or slow river travel." },
+    { q: "Why was the Nile important to travel and trade?",
+      choices: ["It was a desert wall", "It was a natural highway", "It was a frozen road", "It was a sand tunnel"],
+      a: 1, why: "The river acted like a highway for moving people and goods." },
+    { q: "What system brought water to fields beyond the river?",
+      choices: ["Irrigation canals", "Ice storage pits", "Stone stair paths", "Forest pipelines"],
+      a: 0, why: "Irrigation canals carried water to farmland away from the river’s edge." },
+    { q: "In Egypt, a theocracy is best defined as:",
+      choices: ["Rule by merchants", "Rule by religion", "Rule by voters", "Rule by soldiers"],
+      a: 1, why: "A theocracy is a government closely tied to religion and religious authority." },
+    { q: "Egyptians believed the pharaoh was:",
+      choices: ["A god on Earth", "A city mayor", "A trade captain", "A farm leader"],
+      a: 0, why: "Pharaohs were seen as divine rulers, connected to the gods." },
+    { q: "What was a key job of bureaucrats in Egypt?",
+      choices: ["Run races daily", "Carry out orders", "Write magic only", "Mine gold only"],
+      a: 1, why: "Bureaucrats were officials who helped the pharaoh run the government." },
+    { q: "Why were granaries important?",
+      choices: ["Store grain later", "Store boats safely", "Store tools always", "Store sand bricks"],
+      a: 0, why: "Granaries stored grain to help people survive poor harvests." },
+    { q: "Polytheism means:",
+      choices: ["Many gods worship", "One god worship", "No gods worship", "Only kings worship"],
+      a: 0, why: "Poly means many, so polytheism is belief in many gods." },
+    { q: "Which god was linked to the Nile’s flooding?",
+      choices: ["Hapi the river", "Thoth the scribe", "Isis the mother", "Osiris the dead"],
+      a: 0, why: "Hapi was associated with the Nile and its life-giving floods." },
+    { q: "The Book of the Dead was mainly:",
+      choices: ["Spells for afterlife", "Tax lists for farms", "Maps of Nile floods", "Stories for kids"],
+      a: 0, why: "It contained prayers and spells to help the dead in the afterlife." },
+    { q: "Why did Egyptians preserve bodies?",
+      choices: ["For better farming", "For afterlife journey", "For river travel", "For temple trade"],
+      a: 1, why: "They believed the soul needed the preserved body to reach the afterlife." },
+    { q: "What was natron used for in mummification?",
+      choices: ["Dry out body", "Paint tomb walls", "Grow wheat fast", "Melt gold bars"],
+      a: 0, why: "Natron (a salt) dried the body to preserve it." },
+    { q: "What is a mummy?",
+      choices: ["Wrapped preserved body", "Temple tax record", "River boat worker", "Royal farm tool"],
+      a: 0, why: "A mummy is a preserved body wrapped in linen." },
+    { q: "Why did Egyptians build pyramids?",
+      choices: ["Homes for farmers", "Tombs for pharaohs", "Markets for trade", "Schools for scribes"],
+      a: 1, why: "Pyramids were monumental tombs to protect pharaohs and burial goods." },
+    { q: "The Great Pyramid at Giza was built for:",
+      choices: ["Khufu the king", "Piye of Kush", "Ramses the king", "Tutankhamun king"],
+      a: 0, why: "The Great Pyramid is associated with Pharaoh Khufu." },
+    { q: "Who is linked to the first great pyramid design?",
+      choices: ["Imhotep official", "Hapi river god", "Thoth writer god", "Kashta the king"],
+      a: 0, why: "Imhotep is credited with early pyramid design." },
+    { q: "Building pyramids pushed Egyptians to improve:",
+      choices: ["Astronomy and math", "Steam engines cars", "Electric lights radios", "Plastic tools glue"],
+      a: 0, why: "Large builds required measuring, geometry, and sky observation." },
+    { q: "The 365-day calendar had 12 months and:",
+      choices: ["4 seasons total", "3 seasons total", "2 seasons total", "5 seasons total"],
+      a: 1, why: "The lesson describes 12 months divided into three seasons." },
+    { q: "Which group was at the top of Egypt’s social pyramid?",
+      choices: ["The farmers", "The scribes", "The pharaoh", "The artisans"],
+      a: 2, why: "The pharaoh was the ruler and sat at the top of society." },
+    { q: "Most farmers paid rent to landowners by giving:",
+      choices: ["New furniture each", "Part of their crops", "Temple jewelry only", "Silver coins only"],
+      a: 1, why: "Rent was often paid with grain or a share of the harvest." },
+    { q: "In the text, manual labor most nearly means:",
+      choices: ["Trading work ports", "Physical work hands", "Writing work school", "Religious work only"],
+      a: 1, why: "Manual labor is physical work done by hand." },
+    { q: "A right Egyptian women had was:",
+      choices: ["Leading army units", "Owning property rights", "Voting for rulers", "Banning temple taxes"],
+      a: 1, why: "The lesson notes women could own property and divorce." },
+    { q: "The Middle Kingdom lasted about:",
+      choices: ["1550–1070 BCE", "2055–1650 BCE", "1279–1213 BCE", "750–728 BCE"],
+      a: 1, why: "The Middle Kingdom is dated roughly 2055 to 1650 B.C.E." },
+    { q: "Middle Kingdom rulers improved farming by building:",
+      choices: ["Desert walls gates", "Ocean docks piers", "Dams irrigation works", "Stone roads dunes"],
+      a: 2, why: "They built irrigation projects and dams to better manage water." },
+    { q: "A canal linked the Nile River to the:",
+      choices: ["Black Sea", "Red Sea", "Atlantic Ocean", "Caspian Sea"],
+      a: 1, why: "The canal helped trade by linking to the Red Sea." },
+    { q: "The Hyksos were best described as:",
+      choices: ["Builders from Giza", "Invaders from Asia", "Sailors from Greece", "Priests from Thebes"],
+      a: 1, why: "The Hyksos were foreign invaders from western Asia." },
+    { q: "A key Hyksos advantage in war was:",
+      choices: ["River boats nets", "Horse chariots arms", "Calendar math stars", "Pyramid tunnels traps"],
+      a: 1, why: "They used horse-drawn chariots and strong weapons." },
+    { q: "Egyptians defeated the Hyksos mainly by:",
+      choices: ["Trading them away", "Copying chariots arms", "Stopping all farming", "Moving the Nile south"],
+      a: 1, why: "Egypt learned their tactics and technology, then drove them out." },
+    { q: "The New Kingdom lasted about:",
+      choices: ["750–728 BCE", "1550–1070 BCE", "2055–1650 BCE", "350–200 CE"],
+      a: 1, why: "The New Kingdom is dated roughly 1550 to 1070 B.C.E." },
+    { q: "Thutmose III expanded Egypt’s empire to the:",
+      choices: ["Yellow River area", "Euphrates River area", "Danube River area", "Indus River area"],
+      a: 1, why: "The text notes expansion into the Euphrates region." },
+    { q: "Hatshepsut is best known for:",
+      choices: ["Building pyramids", "Promoting trade trips", "Ending all trade", "Starting Aton worship"],
+      a: 1, why: "Her reign is associated with trade and prosperity." },
+    { q: "Egyptians traded with Phoenicians mainly for:",
+      choices: ["Snow and ice", "Wood products", "Desert sand", "River silt"],
+      a: 1, why: "Egypt had few trees, so wood was valuable." },
+    { q: "Envoys were:",
+      choices: ["River boat crews", "Ruler representatives", "Farm tool makers", "Temple musicians"],
+      a: 1, why: "Envoys are representatives exchanged between rulers." },
+    { q: "Akhenaton’s main religious change was:",
+      choices: ["More gods than before", "Aton as only god", "Only Osiris worship", "No gods at all"],
+      a: 1, why: "He promoted worship of Aton and tried to reduce priests’ power." },
+    { q: "Tutankhamun is known for:",
+      choices: ["Founding Kerma", "Restoring old gods", "Building Giza pyramids", "Conquering Hyksos"],
+      a: 1, why: "He restored traditional religious practices." },
+    { q: "Ramses II ended war with Hittites by:",
+      choices: ["Moving the capital", "Signing a treaty", "Worshiping Aton", "Banning trade ships"],
+      a: 1, why: "The conflict ended with a peace treaty." },
+    { q: "Kush’s first major capital (around 850 BCE) was:",
+      choices: ["Memphis", "Napata", "Giza", "Thebes"],
+      a: 1, why: "Kush’s early capital was Napata." },
+    { q: "Kush ended when which kingdom destroyed Meroë?",
+      choices: ["Hyksos", "Axum", "Assyria", "Phoenicia"],
+      a: 1, why: "Axum invaded and destroyed Meroë around 350 C.E." },
+  ];
+
+  const letters = ["A","B","C","D"];
+  const state = quizData.map(() => ({ chosen: null, correct: null }));
+
+  const quizEl = document.getElementById("quiz");
+  const attemptedEl = document.getElementById("attempted");
+  const scoreEl = document.getElementById("score");
+  const accuracyEl = document.getElementById("accuracy");
+  const fillEl = document.getElementById("progressFill");
+
+  function render(){
+    quizEl.innerHTML = "";
+    quizData.forEach((item, idx) => {
+      const card = document.createElement("section");
+      card.className = "card";
+      card.id = `q${idx+1}`;
+
+      const head = document.createElement("div");
+      head.className = "qhead";
+
+      const num = document.createElement("div");
+      num.className = "qnum";
+      num.textContent = idx + 1;
+
+      const qt = document.createElement("div");
+      const qtext = document.createElement("div");
+      qtext.className = "qtext";
+      qtext.textContent = item.q;
+      qt.appendChild(qtext);
+
+      head.appendChild(num);
+      head.appendChild(qt);
+
+      const opts = document.createElement("div");
+      opts.className = "opts";
+
+      const fb = document.createElement("div");
+      fb.className = "feedback";
+      fb.id = `fb${idx}`;
+
+      item.choices.forEach((choice, cIdx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt";
+        btn.type = "button";
+
+        const l = document.createElement("span");
+        l.className = "letter";
+        l.textContent = letters[cIdx];
+
+        const t = document.createElement("span");
+        t.textContent = choice;
+
+        btn.appendChild(l);
+        btn.appendChild(t);
+
+        if (state[idx].chosen !== null){
+          btn.disabled = true;
+          if (cIdx === item.a) btn.classList.add("correct");
+          if (cIdx === state[idx].chosen && state[idx].chosen !== item.a) btn.classList.add("wrong");
+        }
+
+        btn.addEventListener("click", () => onPick(idx, cIdx));
+        opts.appendChild(btn);
+      });
+
+      if (state[idx].chosen !== null){
+        const wasCorrect = state[idx].chosen === item.a;
+        fb.style.display = "block";
+        fb.classList.toggle("good", wasCorrect);
+        fb.classList.toggle("bad", !wasCorrect);
+        fb.innerHTML =
+          `<strong>${wasCorrect ? "Correct!" : "Not quite."}</strong> ` +
+          `Correct answer: <strong>${letters[item.a]}.</strong> ${item.choices[item.a]}<br>` +
+          `<span>${item.why}</span>`;
+      }
+
+      card.appendChild(head);
+      card.appendChild(opts);
+      card.appendChild(fb);
+      quizEl.appendChild(card);
+    });
+
+    updateStats();
+    renderKey();
+  }
+
+  function onPick(qIdx, cIdx){
+    if (state[qIdx].chosen !== null) return;
+    const correctIdx = quizData[qIdx].a;
+    state[qIdx].chosen = cIdx;
+    state[qIdx].correct = (cIdx === correctIdx);
+    render();
+    const fb = document.getElementById(`fb${qIdx}`);
+    fb?.scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+
+  function updateStats(){
+    const attempted = state.filter(s => s.chosen !== null).length;
+    const score = state.filter(s => s.correct === true).length;
+    const acc = attempted === 0 ? 0 : Math.round((score/attempted)*100);
+    attemptedEl.textContent = attempted;
+    scoreEl.textContent = score;
+    accuracyEl.textContent = acc + "%";
+    const pct = Math.round((attempted / quizData.length) * 100);
+    fillEl.style.width = pct + "%";
+  }
+
+  function renderKey(){
+    const keyGrid = document.getElementById("keyGrid");
+    keyGrid.innerHTML = "";
+    quizData.forEach((item, i) => {
+      const div = document.createElement("div");
+      div.className = "key-item";
+      div.textContent = `${i+1}: ${letters[item.a]}`;
+      keyGrid.appendChild(div);
+    });
+  }
+
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    for (let i=0;i<state.length;i++){
+      state[i].chosen = null;
+      state[i].correct = null;
+    }
+    render();
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  document.getElementById("toggleKeyBtn").addEventListener("click", (e) => {
+    const key = document.getElementById("answerKey");
+    const isOpen = key.style.display === "block";
+    key.style.display = isOpen ? "none" : "block";
+    e.target.textContent = isOpen ? "Show answer key" : "Hide answer key";
+    if (!isOpen) key.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  document.getElementById("jumpWrongBtn").addEventListener("click", () => {
+    const firstUnanswered = state.findIndex(s => s.chosen === null);
+    const targetIdx = firstUnanswered === -1 ? 0 : firstUnanswered;
+    document.getElementById(`q${targetIdx+1}`)?.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  render();
+</script>
+</body>
+</html>
